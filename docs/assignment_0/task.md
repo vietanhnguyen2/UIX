@@ -1,0 +1,1 @@
+Read the requirements for your assigned topic carefully. Then create an initial draft of the user interface. You may use an AI tool or draw your design with pencil and paper. Focus on showing the basic layout and main parts of the interface.
