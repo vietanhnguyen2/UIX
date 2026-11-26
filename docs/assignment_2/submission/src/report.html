@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BaKheo Assignment 2</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm;
+          @bottom-right { content: counter(page); font: 9pt Arial, sans-serif; color: #7b8794; }
+          @bottom-left { content: "BaKheo - Assignment 2: Task analysis, user scenarios and user flows"; font: 8pt Arial, sans-serif; color: #9aa5b1; } }
+  @page cover { @bottom-right { content: none; } @bottom-left { content: none; } }
+  @page wide { size: A4 landscape; margin: 11mm 12mm 12mm 12mm; }
+  :root { --ink: #1f2933; --muted: #52606d; --line: #cbd2d9; --accent: #1d6fa5; --accent-bg: #e6f1f8; --warn-bg: #fff7e0; }
+  html { font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; color: var(--ink); line-height: 1.42; }
+  body { margin: 0; background: #fff; }
+  h1 { font-size: 17pt; color: var(--accent); margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h2 { font-size: 12.5pt; color: var(--ink); margin: 16pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: var(--accent); margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; font-size: 8.8pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #f0f4f8; font-weight: bold; }
+  td.k { background: #f8fafc; font-weight: bold; width: 17%; }
+  .chapter { break-before: page; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.5pt; }
+  .box { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 6pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  .warnbox { border-left: 3px solid #b7791f; background: var(--warn-bg); padding: 6pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  pre.hta { font-family: Arial, Helvetica, sans-serif; font-size: 8.9pt; background: #f8fafc; border: 1px solid var(--line); padding: 6pt 9pt; margin: 4pt 0 8pt; white-space: pre-wrap; line-height: 1.45; break-inside: avoid; }
+  pre.hta b { color: var(--accent); }
+  .task { break-before: page; }
+  .tag { display: inline-block; font-size: 8pt; border: 1px solid var(--accent); color: var(--accent); border-radius: 8pt; padding: 0 5pt; margin-right: 3pt; }
+  .wide { page: wide; break-before: page; }
+  .wide h2 { margin-top: 0; }
+  .wide figure { margin: 0; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 3pt; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .scenario p.story { text-align: justify; }
+  .cover { page: cover; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { margin-top: 40mm; }
+  .cover h1 { font-size: 24pt; border: none; line-height: 1.2; margin-bottom: 10pt; }
+  .cover .sub { font-size: 14pt; color: var(--muted); }
+  .cover table { width: auto; font-size: 10pt; }
+  .cover td { border: none; padding: 2pt 14pt 2pt 0; }
+  .toc { columns: 2; column-gap: 18pt; font-size: 9.5pt; }
+  .toc div { margin-bottom: 3pt; break-inside: avoid; }
+  .num { color: var(--accent); font-weight: bold; }
+  .ok { color: #2f7d4f; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ COVER -->
+<section class="cover">
+  <div class="top">
+    <div class="muted" style="font-size:11pt; letter-spacing:.5pt;">UI/UX DESIGN - GROUP PROJECT - ASSIGNMENT 2</div>
+    <h1>Task Analysis, User Scenarios and User Flows</h1>
+    <div class="sub">Tablet app for recording vital signs for ICU nurses<br>(working name: PulseCare)</div>
+  </div>
+  <div>
+    <table>
+      <tr><td class="muted">Group</td><td><b>BaKheo</b></td></tr>
+      <tr><td class="muted">Members</td><td>Trần Thị Yến Khanh (leader), Hoàng Thị Hạnh, Nguyễn Việt Anh,<br>Cao Chí Cường, Lã Quốc Trung, Vũ Gia Nam, Trịnh Hồng Anh</td></tr>
+      <tr><td class="muted">Course</td><td>Human-Computer Interaction / UI-UX, School of ICT, HUST</td></tr>
+      <tr><td class="muted">Date</td><td>November 2026</td></tr>
+      <tr><td class="muted">Attached</td><td>User personas, User stories, Empathy map (revised), Usability requirements</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================ CONTENTS -->
+<section class="chapter">
+  <h1>Contents</h1>
+  <div class="toc">
+    <div><span class="num">1</span> Introduction and scope</div>
+    <div><span class="num">2</span> Users, task models and the ten tasks</div>
+    <div><span class="num">3</span> Task analysis (T01 to T10)</div>
+    <div style="padding-left:12pt">3.1 T01 Verify patient and encounter</div>
+    <div style="padding-left:12pt">3.2 T02 Record routine vital signs (with KLM)</div>
+    <div style="padding-left:12pt">3.3 T03 Resume an interrupted draft</div>
+    <div style="padding-left:12pt">3.4 T04 Save offline and confirm synchronisation</div>
+    <div style="padding-left:12pt">3.5 T05 Record a linked remeasurement (with GOMS selection rules)</div>
+    <div style="padding-left:12pt">3.6 T06 Review an abnormal-reading alert</div>
+    <div style="padding-left:12pt">3.7 T07 Compare observation history</div>
+    <div style="padding-left:12pt">3.8 T08 Review ward completeness</div>
+    <div style="padding-left:12pt">3.9 T09 Request and track an amendment</div>
+    <div style="padding-left:12pt">3.10 T10 Sign in and switch user on a shared tablet</div>
+    <div style="padding-left:12pt">3.11 HTA structure charts (T02, T04, T08)</div>
+    <div><span class="num">4</span> User scenarios (S01 to S06)</div>
+    <div><span class="num">5</span> User flows (F01 to F06)</div>
+    <div style="padding-left:12pt">5.1 Notation and screen inventory</div>
+    <div style="padding-left:12pt">5.2 to 5.7 Flows F01 to F06</div>
+    <div style="padding-left:12pt">5.8 Dialogue analysis of the flows</div>
+    <div><span class="num">6</span> Open questions for stakeholders</div>
+    <div><span class="num">7</span> Supporting documents</div>
+  </div>
+
+  <h2>Reading guide</h2>
+  <p>Every task, scenario and flow carries a code so that the parts can be followed through the report:
+  <b>T01 to T10</b> are the analysed tasks, <b>S01 to S06</b> the user scenarios and <b>F01 to F06</b> the user flows.
+  Requirement codes are kept from Assignment 1: <b>R01 to R15</b> (needs, main report pp. 10 to 11), <b>US01 to US12</b>
+  (user stories, pp. 13 to 14) and <b>UT01 to UT10</b> (evaluation scenarios in the Usability Requirements document).
+  <b>B2 #n</b> refers to exchange <i>n</i> in the stakeholder dialogue log (20 exchanges, 8 November 2026).</p>
+</section>
+
+<!-- ================================================================ 1 INTRODUCTION -->
+<section class="chapter">
+  <h1>1. Introduction and scope</h1>
+  <p>The intensive care unit of a provincial hospital has 12 beds and records vital signs on paper charts. The hospital
+  wants nurses to record blood pressure, heart rate, respiratory rate, SpO₂ and temperature on a shared 10-inch tablet
+  over internal Wi-Fi, so that physicians can review progress faster and abnormal readings are flagged early. Readings
+  are read from the bedside monitor or measured manually and typed in by hand; direct monitor integration, continuous
+  monitoring and clinical decisions are outside the scope. Paper charting remains mandatory alongside the app (B2 #7, #8).</p>
+
+  <p>Assignment 1 identified the users and their requirements. This report takes the next step in the interaction
+  design process, the <b>analysis</b> stage, where scenarios and task analysis describe what users do (lecture L05, p. 21):</p>
+  <ol>
+    <li><b>Task analysis.</b> Ten tasks corresponding to ten functions. For each task we give the <b>process</b> (how the task
+      is carried out today and with the app, decomposed with HTA and its plans) and the <b>product</b> (the observable
+      result of the task, its data, its usability constraints and its consequences for the design).</li>
+    <li><b>User scenarios and user flows</b> built on that analysis: six narrative scenarios for the key tasks and six
+      interaction-level user flows with screens, decision points and error branches.</li>
+  </ol>
+
+  <h2>1.1 Evidence used</h2>
+  <table>
+    <tr><th style="width:28%">Source</th><th>What it provides</th></tr>
+    <tr><td>Stakeholder dialogue log B2 (20 exchanges, 8 Nov 2026)</td><td>Statements by simulated client roles: nurses Huong (28) and Long (45), physician Trung (35), head nurse Loan (50) and IT staff Khoi (30). The client was role-played; we do not present the statements as field observations.</td></tr>
+    <tr><td>Assignment 1 report (Tasks 1 to 4)</td><td>Business process, requirements R01 to R15, user stories US01 to US12, conflicts between stakeholders.</td></tr>
+    <tr><td>Usability Requirements document</td><td>Evaluation scenarios UT01 to UT10 and their targets, for example every routine entry under 10.0 s (UT01).</td></tr>
+    <tr><td>Personas, empathy maps, user stories</td><td>Attached as supporting documents; used to write the scenarios.</td></tr>
+    <tr><td>Assignment 0 wireframe (PulseCare prototype)</td><td>Existing screens (Ward overview, Bed detail, Record vital signs, Alerts, Alert limits). We read its interaction logic to ground the analysis (see 1.3).</td></tr>
+  </table>
+
+  <h2>1.2 Analysis models and why we used them</h2>
+  <table>
+    <tr><th style="width:22%">Model</th><th style="width:22%">Applied to</th><th>Reason</th></tr>
+    <tr><td>Task models per user group</td><td>Section 2</td><td>L05 asks for abstract task models for each user group and task scenarios for key tasks.</td></tr>
+    <tr><td>Hierarchical Task Analysis (HTA), textual</td><td>All ten tasks</td><td>Action-based decomposition with plans that state order, conditions, loops and interruptions (L07). It keeps all tasks at the same level of detail.</td></tr>
+    <tr><td>HTA structure charts</td><td>T02, T04, T08</td><td>The three tasks with the most branching and the highest frequency or impact.</td></tr>
+    <tr><td>As-is / to-be comparison</td><td>Process of every task</td><td>Following the CUSTOM approach (L06), needs are the differences between the current (paper) and the proposed system. It also makes the duplicated paper work visible.</td></tr>
+    <tr><td>GOMS: Keystroke-Level Model</td><td>T02</td><td>Predicts execution time and checks the stakeholder target of under 10 seconds per bed.</td></tr>
+    <tr><td>GOMS: methods and selection rules</td><td>T05</td><td>Models the nurse's decision whether to accept or remeasure a suspicious reading (B2 #12 to #14).</td></tr>
+    <tr><td>Function / data / usability specification</td><td>Product of every task</td><td>The specification format of L06 (p. 44) links each function to its data and to interaction and information constraints, which we fill from UT01 to UT10.</td></tr>
+    <tr><td>Dialogue analysis</td><td>User flows</td><td>Completeness, determinism, consistency, reachability, reversibility and dangerous states (L08) are used to check the flows.</td></tr>
+  </table>
+
+  <h2>1.3 What the Assignment 0 wireframe does today</h2>
+  <p>We inspected the interaction logic of the existing wireframe because several findings below depend on it.</p>
+  <table>
+    <tr><th style="width:24%">Element</th><th style="width:40%">Current behaviour</th><th>Consequence for this analysis</th></tr>
+    <tr><td>Numeric keypad</td><td>64 px keys; fields do not advance automatically, the nurse taps <i>Next field</i>.</td><td>One extra tap per field in the KLM (3.2).</td></tr>
+    <tr><td><i>Same as previous</i></td><td>Copies the previous reading into the current field.</td><td>Conflicts with Assignment 1 (old values must not be copied into a new reading). Removed in the to-be design.</td></tr>
+    <tr><td><i>Clear</i></td><td>Same row as <i>Save observation</i>, 12 px apart; erases all six fields at once, with no confirmation and no undo.</td><td>A dangerous state for gloved use (5.8).</td></tr>
+    <tr><td>Validation on save</td><td>Reports missing fields, impossible ranges and systolic not above diastolic; moves to the faulty field and keeps the others.</td><td>Matches the plan of T02.</td></tr>
+    <tr><td>Confirmation dialog</td><td>Appears only if a value is outside the alert limits.</td><td>The routine path has no confirmation step; the abnormal path does (F01).</td></tr>
+    <tr><td>Connection state</td><td>Always shows <i>Synced</i>.</td><td>Offline behaviour (Pending sync, Shared) is proposed in this report, not taken from the prototype.</td></tr>
+  </table>
+
+  <h2>1.4 Shared conventions</h2>
+  <table>
+    <tr><th style="width:20%">Term</th><th>Meaning used in every task, scenario and flow</th></tr>
+    <tr><td><b>Draft</b></td><td>An unfinished entry. It belongs to one author and one patient admission, is restored only to that author and never counts as recorded.</td></tr>
+    <tr><td><b>Pending sync</b></td><td>The nurse has saved and the tablet has confirmed that the reading is stored securely on the device, but the server has not confirmed it. Other users cannot see it yet.</td></tr>
+    <tr><td><b>Shared</b></td><td>The server has confirmed the reading; authorised users on other devices can see it. A resent copy of the same reading never creates a duplicate; two independent readings by two nurses stay separate.</td></tr>
+    <tr><td><b>Measured time</b></td><td>The time the reading was taken. Entry time and server receipt time are stored separately.</td></tr>
+    <tr><td><b>Acknowledged</b></td><td>Someone has seen an alert. It does not mean the clinical situation is resolved.</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 2 USERS AND TASK MODELS -->
+<section class="chapter">
+  <h1>2. Users, task models and the ten tasks</h1>
+  <h2>2.1 Task models per user group</h2>
+  <table>
+    <tr><th style="width:17%">User group</th><th style="width:22%">Persona (B2)</th><th style="width:31%">Tasks in this report</th><th>Frequency and context</th></tr>
+    <tr><td>Bedside nurses</td><td>Huong 28, Long 45</td><td>T10 at the start of the shift, then T01 and T02 at every bed; T03, T04 and T05 when needed; T09 occasionally</td><td>The most frequent users (B2 #18). Every bed on every round, wearing gloves, interrupted almost every time (#4), dim and silent at night (#2).</td></tr>
+    <tr><td>Attending physician</td><td>Trung 35</td><td>T10, T06, T07</td><td>On rounds and whenever a reading is flagged. Wants early warning and readable trends; worried about false alarms (#15).</td></tr>
+    <tr><td>Head nurse</td><td>Loan 50</td><td>T10, T08; approves or forwards T09 if the hospital assigns her that role</td><td>End of every shift, before handover (#16). Wants the whole ward at once.</td></tr>
+    <tr><td>Hospital IT</td><td>Khoi 30</td><td>T10 (accounts and devices), supports T04</td><td>On demand: weak Wi-Fi spots (#20), shared devices, sign-in problems.</td></tr>
+  </table>
+
+  <h2>2.2 The ten tasks and the functions they correspond to</h2>
+  <table>
+    <tr><th style="width:5%">ID</th><th style="width:25%">Task</th><th style="width:25%">Function the system provides</th><th style="width:13%">Actor</th><th style="width:20%">Traceability</th><th>S / F</th></tr>
+    <tr><td>T01</td><td>Verify patient and encounter</td><td>Bed selection with persistent patient identity</td><td>Nurse</td><td>R01, R13; US01; UT06; B2 #10</td><td>S01, S03 / F01, F03</td></tr>
+    <tr><td>T02</td><td>Record routine vital signs</td><td>Fast numeric entry of six values with validation</td><td>Nurse</td><td>R01, R03, R06, R11, R12; US02, US08, US12; UT01, UT02; B2 #1, #5</td><td>S01 / F01</td></tr>
+    <tr><td>T03</td><td>Resume an interrupted draft</td><td>Author- and patient-bound drafts</td><td>Nurse</td><td>R04, R06; US03; UT05; B2 #3, #4</td><td>S02 / F02</td></tr>
+    <tr><td>T04</td><td>Save offline and confirm synchronisation</td><td>Secure local queue with explicit save states</td><td>Nurse, IT</td><td>R02, R05; US04, US05, US11; UT09; B2 #20</td><td>S02 / F02</td></tr>
+    <tr><td>T05</td><td>Record a linked remeasurement</td><td>Source labels and linked repeat readings</td><td>Nurse</td><td>R06, R13; UT07; B2 #12 to #14</td><td>S03 / F03</td></tr>
+    <tr><td>T06</td><td>Review an abnormal-reading alert</td><td>Silent visual alerts linked to the reading</td><td>Physician, nurse</td><td>R08, R10; US08, US10; UT03; B2 #2, #15</td><td>S04 / F04</td></tr>
+    <tr><td>T07</td><td>Compare observation history</td><td>Patient trend and point comparison</td><td>Physician</td><td>R07; US06; UT08 (trend part)</td><td>S04 / F04</td></tr>
+    <tr><td>T08</td><td>Review ward completeness</td><td>Whole-ward shift overview</td><td>Head nurse</td><td>R14; US07; UT08; B2 #16 to #18</td><td>S05 / F05</td></tr>
+    <tr><td>T09</td><td>Request and track an amendment</td><td>Auditable correction requests</td><td>Nurse, approver</td><td>R09, R15; US09; B2 #17</td><td>S06 / F06</td></tr>
+    <tr><td>T10</td><td>Sign in and switch user on a shared tablet</td><td>Individual sessions, lock and user switching</td><td>Nurse, IT</td><td>R05; US11; UT05; B2 #19</td><td>S01, S02 / F01, F02</td></tr>
+  </table>
+  <p class="small muted">Why T10 and not a paper export: B2 contains no request for a paper export, whereas the need to know
+  who entered each reading on a shared tablet is stated directly (Loan, #19) and appears in US11 and in Khoi's empathy map
+  ("Who is signed in?"). It is also the only task in which IT plays a main role. Paper-compatible export (UT04) is kept
+  as an optional branch of F05.</p>
+
+  <div class="box"><b>Process and product.</b> In every task section, <i>Process</i> contains the as-is / to-be comparison,
+  the textual HTA and its plans. <i>Product</i> contains the function / data / usability specification, the task attributes
+  that L07 lists as outputs of task analysis (duration, frequency, environment, knowledge, allocation) and the design
+  implications.</div>
+</section>
+
+<!-- ================================================================ 3 TASK ANALYSIS -->
+<section class="chapter">
+  <h1>3. Task analysis (T01 to T10)</h1>
+  <p>Stopping rule: tasks are decomposed down to the touch action only where the action affects errors, speed or gloved
+  use; elsewhere they stop at the level a nurse would describe. Plans use the plan types of L07: fixed sequence,
+  optional tasks, waiting for events, cycles and discretionary order.</p>
+
+  <h2>3.1 T01 Verify patient and encounter</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Bedside nurse (Long, Huong)</td><td class="k">Frequency</td><td>Before every entry; on resume; after a bed reassignment</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Open the record of the patient who is actually in the bed, for the current admission.</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">The nurse reaches a bed with readings to record. Evidence: Long once wrote Bed 5's readings on Bed 6's chart because the beds are adjacent (B2 #10, #11).</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is (paper)</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Takes the paper chart for the bed number; since the near miss, Long "glances at the bed number again" before writing (#10).</td><td>Bed card shows bed number and patient name; Bed detail keeps a pinned banner with name, patient ID and admission; the nurse compares it with the wristband before tapping <i>Record</i>.</td></tr>
+    <tr><td>A reassigned bed is noticed only by the person who knows.</td><td>A changed admission on a bed forces re-verification before any entry is attached.</td></tr>
+  </table>
+<pre class="hta"><b>0. Verify patient and encounter</b>
+   1. Open Ward overview
+   2. Select the bed card
+   3. Compare the banner with the patient
+      3.1 Compare name
+      3.2 Compare patient ID with the wristband
+      3.3 Check that the admission is current
+   4. Confirm by tapping Record, or go back
+<b>Plan 0:</b> do 1-2-3-4. If any check in 3 fails, return to 1 and choose again.
+<b>Plan 3:</b> do 3.1, 3.2 and 3.3 in any order; all must match.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Identify the patient record for entry</td><td>In: bed tap. Out: verified patient ID and admission ID opened for entry</td><td>UT06: zero wrong-patient finalisations with adjacent Beds 5 and 6 and a simulated reassignment</td><td>Name, ID, bed and admission stay visible throughout entry; a bed number alone never identifies a record</td></tr>
+  </table>
+  <p><b>Attributes.</b> Duration about 1 to 3 s. Environment: adjacent beds, gloves, dim light. Knowledge: patient identification practice. Allocation: the system displays identity and detects admission changes; the nurse performs the comparison.
+  <b>Design implications:</b> large bed cards showing the name; pinned banner; renewed check on resume and admission change; no automatic reopening of the "last bed".</p>
+
+  <!-- T02 -->
+  <h2 class="task">3.2 T02 Record routine vital signs</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Bedside nurse (Huong, Long)</td><td class="k">Frequency</td><td>Highest: every bed, every round, day and night</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Record the current set of six values for the verified patient and know whether it was saved.</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">T01 completed and readings available from the monitor or manual measurement.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is (paper)</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Reads the monitor and writes values on the paper chart. Entry on touch devices fails with gloves and gel: taps do not register or jump (#1); it can take "a whole minute per bed" (#5).</td><td>Fixed-order numeric keypad with units, automatic advance to the next field, review, <i>Save observation</i>, visible save state.</td></tr>
+    <tr><td>Paper is mandatory, so everything is recorded twice (#7, #8).</td><td>Paper is still completed according to ward procedure; the order of paper and app entry is an open question (Section 6).</td></tr>
+    <tr><td>No warning; abnormal values are noticed by the person writing them.</td><td>Values outside the approved limits trigger a silent visual flag and a confirmation dialog.</td></tr>
+  </table>
+<pre class="hta"><b>0. Record routine vital signs</b>
+   1. Check the patient banner and the measured time
+   2. Enter six values
+      2.1 Systolic (mmHg)    2.2 Diastolic (mmHg)    2.3 Heart rate (bpm)
+      2.4 Respiratory rate (/min)    2.5 SpO₂ (%)    2.6 Temperature (°C)
+   3. Review and save
+      3.1 Compare the values with the source
+      3.2 Tap Save observation
+      3.3 Confirm abnormal values
+   4. Read the save feedback
+<b>Plan 0:</b> do 1-2-3-4. If a field is invalid, return to that field and keep the others.
+        If interrupted at any point, continue later with T03. If the server does not confirm, continue with T04.
+        Complete the paper chart according to ward procedure.
+<b>Plan 2:</b> do 2.1 to 2.6 in fixed order; the field advances when a value is complete.
+<b>Plan 3:</b> do 3.1-3.2; if any value is outside the alert limits, do 3.3 (if the reading looks implausible, do T05).</pre>
+  <p class="small muted">The HTA structure chart of T02 is in 3.11.</p>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Record one routine set</td><td>In: six numbers and measured time. Out: observation with patient, admission, values, units, measured time, author, entry time and state</td><td>UT01: every valid routine trial under 10.0 s from bed selection to durable confirmation; at least 95 % correct without help; zero wrong-patient records. UT02: at least 95 % first-touch success with gloves</td><td>Labels and units always visible; an error names its field; the save state is given as text (Draft, Pending sync, Shared), never by sound or colour alone</td></tr>
+  </table>
+  <p><b>Attributes.</b> Duration: target under 10 s (see KLM). Environment: gloves and gel, dim and silent at night, frequent interruptions. Knowledge: units and plausible ranges. Allocation: the system validates format and range, timestamps, flags values against approved limits; the nurse reads the source and judges plausibility.</p>
+
+  <h3>3.2.1 Keystroke-Level Model: can a routine entry take less than 10 seconds?</h3>
+  <p><b>Boundary (UT01).</b> Timing starts when the signed-in nurse selects the patient on the Ward overview and ends when
+  durable confirmation appears. It includes identity verification, six values, review and saving. Every valid trial must
+  be under 10.0 s; an average does not compensate for slow trials.</p>
+  <p><b>Assumptions.</b> Operator times from L07: M = 1.35 s, P = 1.10 s, B = 0.20 s, K = 0.28 s. These were measured for
+  mouse and keyboard; applying them to a touchscreen is our assumption. A tap on the fixed numeric keypad is counted as K
+  (practised typing); a tap on any other control as P + B. System response time R is ignored. Example set (simulated):
+  120/75, HR 88, RR 18, SpO₂ 97, 37.2 °C, which gives 15 key taps. All values are within limits, so no confirmation dialog.</p>
+  <table>
+    <tr><th>Step</th><th>Operators</th><th style="width:15%">A0 wireframe (s)</th><th style="width:30%">Optimised to-be (s)</th></tr>
+    <tr><td>Find and tap the bed card</td><td>M + P + B</td><td>2.65</td><td>2.65</td></tr>
+    <tr><td>Open the entry form from Bed detail</td><td>P + B</td><td>1.30</td><td>0 (bed card opens the form directly)</td></tr>
+    <tr><td>Verify name, ID and admission</td><td>M</td><td>1.35</td><td>1.35</td></tr>
+    <tr><td>Check measured time (defaults to now)</td><td>M</td><td>1.35</td><td>0 (shown in the banner, checked with identity)</td></tr>
+    <tr><td>Read six values from the source</td><td>6 × M</td><td>8.10</td><td>8.10</td></tr>
+    <tr><td>Type 15 digits</td><td>15 × K</td><td>4.20</td><td>4.20</td></tr>
+    <tr><td>Move to the next field</td><td>5 × (P + B)</td><td>6.50</td><td>0 (automatic advance)</td></tr>
+    <tr><td>Review</td><td>M</td><td>1.35</td><td>1.35</td></tr>
+    <tr><td>Save</td><td>P + B</td><td>1.30</td><td>1.30</td></tr>
+    <tr><th colspan="2">Predicted total</th><th>28.1</th><th>19.0</th></tr>
+  </table>
+  <div class="warnbox"><b>Finding.</b> Even the optimised design is predicted to take about 19 s, nearly twice the stakeholder
+  target. Most of the time comes from six mental operators (reading each value) and from the safety steps that cannot be
+  removed (selecting and verifying the patient). Under the narrower UR02 boundary of the Assignment 1 report, which starts
+  at the verified form, the optimised design still needs about 15 s. If key taps are as slow as ordinary taps (P + B each),
+  the total rises by another 15 s. The abnormal path adds the confirmation dialog (M + P + B = 2.65 s).<br><br>
+  <b>Design response:</b> automatic field advance; bed card opens the form directly; field order matches the monitor
+  layout so values can be read in groups (fewer M); confirmation only for abnormal values (already the case in A0);
+  remove <i>Same as previous</i>.<br>
+  <b>Question for stakeholders:</b> keep 10 s with the UT01 boundary, or agree a different boundary or target. KLM is a
+  prediction; the real value must be measured with nurses as described in UT01. We do not adjust the operator values to
+  reach the target.</div>
+  <p><b>Design implications:</b> as above, plus move <i>Clear</i> away from <i>Save observation</i> and make it undoable (5.8).</p>
+
+  <!-- T03 -->
+  <h2 class="task">3.3 T03 Resume an interrupted draft</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Bedside nurse (Huong)</td><td class="k">Frequency</td><td>"Almost every time" (B2 #4)</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Continue an unfinished entry without retyping it and without attaching it to the wrong patient.</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">The nurse returns after an alarm at another bed, a physician's call or a relative's question (#3).</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Leaves the entry, deals with the urgent task, comes back and looks at the screen to work out where she stopped; if unsure, re-enters everything "to be safe" (#3, #4).</td><td>The draft is kept for the author and the patient. After signing back in (if the tablet locked), a <i>Resume draft</i> banner shows bed, patient, start time and completed fields.</td></tr>
+    <tr><td>Nothing shows which values were already entered.</td><td>Completed fields are marked; the cursor goes to the first empty field. If the bed has a new admission, the draft is not attached and T01 is required.</td></tr>
+  </table>
+<pre class="hta"><b>0. Resume an interrupted entry</b>
+   1. Return to the tablet (sign in again if it locked, T10)
+   2. Open the draft from the Resume banner
+   3. Re-check the context
+      3.1 Patient and admission are still the same
+      3.2 Measured time is still correct
+   4. Continue at the first empty field
+   5. Review and save (T02 step 3)
+<b>Plan 0:</b> wait for the interruption to end, then do 1-2-3. If 3.1 fails, do T01 and do not attach the draft; otherwise do 4-5.
+<b>Plan 3:</b> do 3.1 then 3.2.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Restore unfinished work</td><td>In: draft (author, patient, admission, entered values, measured time). Out: restored form</td><td>UT05: all committed draft values recovered after interruption, lock and restart; resume within 5 s after the checks</td><td>Completed and empty fields visibly different; draft labelled "Draft, not saved"; never visible to another user</td></tr>
+  </table>
+  <p><b>Attributes.</b> Environment: alarms, calls, relatives. Knowledge: none beyond T02. Allocation: the system stores and binds the draft; the nurse re-checks the context.
+  <b>Design implications:</b> drafts never count as recorded; draft retention time and protection on a shared device must be approved by IT (Section 6).</p>
+
+  <!-- T04 -->
+  <h2 class="task">3.4 T04 Save offline and confirm synchronisation</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Nurse; IT (Khoi) supports</td><td class="k">Frequency</td><td>Occasional; rooms far from access points or with thick walls (#20)</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Never lose a saved reading, and always know whether physicians can already see it.</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">The nurse taps <i>Save observation</i> and the server does not confirm.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Paper is the fallback during an outage; Khoi has not heard what nurses do when Wi-Fi drops (#20).</td><td>The reading is stored securely on the device and labelled <i>Pending sync</i>; paper continues as usual.</td></tr>
+    <tr><td>A device that silently fails, or shows "saved" when nothing was sent, would make physicians believe a reading is missing or normal.</td><td>On reconnection the same record is resent with the same ID (no duplicate), the admission is re-checked and the label changes to <i>Shared</i> only after server confirmation. IT can see a sync status screen.</td></tr>
+  </table>
+<pre class="hta"><b>0. Save and confirm sharing</b>
+   1. Tap Save observation
+   2. Read the save state
+      2.1 Look for "Shared"
+      2.2 Look for "Pending sync"
+   3. Handle an unsaved entry
+      3.1 Read the error (values are kept)
+      3.2 Retry Save
+   4. Confirm synchronisation
+      4.1 Reconnect (automatic when Wi-Fi returns)
+      4.2 Check the "Shared" label
+      4.3 Re-verify the admission if the app reports a conflict
+      4.4 Ask IT to check the queue
+<b>Plan 0:</b> do 1-2. If neither label appears, do 3. If "Pending sync", wait until online, then do 4.
+<b>Plan 2:</b> do 2.1; if not shown, do 2.2.
+<b>Plan 4:</b> do 4.1-4.2; if a conflict is reported, do 4.3; if still pending after the agreed time, do 4.4.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Keep work safe and report its state honestly</td><td>In: saved observation. Out: state Pending sync, then Shared (server receipt time stored separately)</td><td>UT09: no reading lost; a retry creates no duplicate; two independent readings by two nurses remain separate</td><td>The three states are distinct in text and icon; other devices show "no shared reading yet", never "normal" or "done"</td></tr>
+  </table>
+  <p><b>Attributes.</b> Environment: uneven Wi-Fi, no measurements of coverage yet (#20). Allocation: the system stores, retries and de-duplicates; the nurse checks the label and keeps paper; IT diagnoses persistent problems.
+  <b>Design implications:</b> no tick or "saved" message before server confirmation; secure local storage, retention and encryption need IT approval.</p>
+
+  <!-- T05 -->
+  <h2 class="task">3.5 T05 Record a linked remeasurement</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Bedside nurse (Long); used by physician (Trung)</td><td class="k">Frequency</td><td>Occasional; suspected motion or probe artefacts</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Record a trustworthy value without losing the context of the suspicious one.</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">The monitor shows a value that does not fit the patient, for example SpO₂ 82 % while the patient is alert and talking (B2 #12 to #14).</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Long does not trust the value, checks the finger probe, asks the patient to keep the hand still and measures again; he then decides himself which number "is worth writing" (#12, #13). Only one value reaches the chart.</td><td>The original reading is saved with its source (monitor) and the reason for suspicion; the repeat reading and its time are linked to it. Both are visible in the history.</td></tr>
+    <tr><td>Trung: nurses recheck by hand, judge, then inform the physician (#14).</td><td>The physician sees both readings and the link, so the context reaches him without a separate conversation.</td></tr>
+  </table>
+<pre class="hta"><b>0. Record a linked remeasurement</b>
+   1. Recognise the suspicious reading (confirmation dialog)
+   2. Label the original: source and reason
+   3. Recheck and measure again
+      3.1 Check the probe and its position
+      3.2 Ask the patient to keep still
+      3.3 Measure again
+   4. Enter the repeat value and its measured time (linked)
+   5. Save and read the state
+<b>Plan 0:</b> do 1-2-3-4-5. If the repeat value is still abnormal, keep the flag and follow ward escalation.
+<b>Plan 3:</b> do 3.1 and 3.2 in any order, then 3.3.</pre>
+  <h3>3.5.1 GOMS methods and selection rules</h3>
+  <table>
+    <tr><td class="k">Goal</td><td>Record a trustworthy reading for the correct patient.</td></tr>
+    <tr><td class="k">Methods</td><td><b>M1 Accept and record:</b> save the value as read.<br><b>M2 Recheck and remeasure:</b> check the probe, keep the hand still, measure again, save the original with a suspicion label and the repeat linked to it.</td></tr>
+    <tr><td class="k">Selection rules</td><td>If the value is abnormal <b>and</b> inconsistent with the observed patient, use M2.<br>If it is abnormal and consistent with the patient, use M1 and follow the ward procedure for informing the physician.<br>If it is within limits, use M1.</td></tr>
+    <tr><td class="k">Design constraint</td><td>The app does not decide which value is true. A suspicion label never deletes the original or turns an abnormal value into a normal one (Usability Requirements, p. 9).</td></tr>
+  </table>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Preserve measurement context</td><td>In: original value, source, reason; repeat value and time. Out: linked pair of readings</td><td>UT07: all participants distinguish the original, its source and the remeasurement</td><td>History shows both readings, the link and both times; the suspicious reading is labelled, not hidden</td></tr>
+  </table>
+  <p><b>Attributes.</b> Knowledge: typical artefacts (motion, loose probe). Allocation: the nurse judges; the system records and links.
+  <b>Design implications:</b> the rule for recording original and repeat values (also on paper) must be agreed with the clinical team (Section 6).</p>
+
+  <!-- T06 -->
+  <h2 class="task">3.6 T06 Review an abnormal-reading alert</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Physician (Trung); nurses with permission</td><td class="k">Frequency</td><td>Each flagged reading; on rounds</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Understand which reading caused a warning, and its context, without trusting the number blindly.</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">A visual flag on the Ward overview or an entry in the Alerts queue.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>No system warning. A nurse notices the value, rechecks and tells the physician (#14). At night, devices must not beep (#2, #6).</td><td>A silent visual flag appears on the bed card and in the Alerts queue with bed, parameter, value and measured time.</td></tr>
+    <tr><td>Trung fears that too many false alarms make staff ignore the app (#15).</td><td>Each alert links to the exact reading, its author, its source and any remeasurement, so false alarms are recognisable. Thresholds are approved by clinicians.</td></tr>
+  </table>
+<pre class="hta"><b>0. Review an abnormal-reading alert</b>
+   1. Notice the flag (Ward overview or Alerts queue)
+   2. Open the alert
+   3. Read the context
+      3.1 Patient, parameter, value and measured time
+      3.2 Author and source
+      3.3 Linked remeasurement, if any
+   4. Open the trend (T07)
+   5. Acknowledge the alert
+<b>Plan 0:</b> do 1-2-3. Do 4 if needed. Do 5 if the role allows it. Clinical action happens outside the app.
+<b>Plan 3:</b> do 3.1-3.2; do 3.3 if a remeasurement exists.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Make warnings traceable to the entered reading</td><td>In: alert (bed, parameter, value, measured time, rule). Out: viewed or acknowledged state with user and time</td><td>UT03: all seeded warnings recognised within 5 s in agreed low light, without sound</td><td>Alert linked to its reading; "Acknowledged" means seen, not resolved; nothing is implied about readings not yet shared</td></tr>
+  </table>
+  <p><b>Attributes.</b> Environment: dim and silent at night. Knowledge: clinical interpretation. Allocation: the system applies approved rules and shows context; the clinician decides.
+  <b>Design implications:</b> text and icon for every flag; who may acknowledge and what it means are open questions (Section 6).</p>
+
+  <!-- T07 -->
+  <h2 class="task">3.7 T07 Compare observation history</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Physician (Trung)</td><td class="k">Frequency</td><td>Daily rounds; after alerts</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">See at a glance whether the patient is improving or deteriorating, and compare specific readings (#15).</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">An alert (T06) or a routine review.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Looking across days means opening several paper books (Assignment 1, p. 1).</td><td>A trend chart per parameter with exact points and measured times; two or more points can be compared; gaps and old data are visible.</td></tr>
+  </table>
+<pre class="hta"><b>0. Compare observation history</b>
+   1. Open the patient (from an alert or the Ward overview)
+   2. Choose the parameter and time range
+   3. Read the trend
+      3.1 Read the latest value and its age
+      3.2 Identify gaps or old data
+   4. Compare points
+      4.1 Select two or more points
+      4.2 Read the values, times and difference
+<b>Plan 0:</b> do 1-2-3-4; repeat 2-4 for other parameters (cycle).
+<b>Plan 3:</b> do 3.1 and 3.2 in any order.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Show patient progress</td><td>In: Shared observations. Out: chart and table for the chosen range</td><td>Assignment 1 UR03: median of 30 s or less with at least 90 % correct answers; UT08 trend tasks at least 90 % correct within 15 s</td><td>One unit per axis; exact time on every point; gaps are drawn as gaps, never joined; age of the data shown</td></tr>
+  </table>
+  <p><b>Attributes.</b> Allocation: the system plots only Shared data; the physician interprets.
+  <b>Design implications:</b> a gap may mean a reading is still pending on a nurse's tablet, so the chart must not suggest "stable".</p>
+
+  <!-- T08 -->
+  <h2 class="task">3.8 T08 Review ward completeness</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Head nurse (Loan)</td><td class="k">Frequency</td><td>End of every shift, before handover</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">See who recorded and who missed, for the whole ward, without opening every bed (#16, #17).</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">End of shift.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Takes all the ward's records and turns them page by page; wants to see the whole sheet, not a single number or a list (#16).</td><td>A shift completeness view shows all 12 beds against the expected recording times, with missing, overdue and not-yet-shared states; detail opens on demand.</td></tr>
+    <tr><td>Worries that traceability will make nurses afraid of blame (#17).</td><td>Handover notes use neutral wording ("04:00 reading not recorded"), not names of culprits.</td></tr>
+  </table>
+<pre class="hta"><b>0. Review ward completeness</b>
+   1. Open Ward overview
+   2. Select the shift window
+   3. Scan completeness
+      3.1 Spot missing or overdue readings
+      3.2 Spot readings not yet shared
+   4. Inspect a flagged bed
+      4.1 Open Bed detail
+      4.2 Read last measured time and author
+      4.3 Ask the nurse or write a handover note
+   5. Prepare the handover
+      5.1 Confirm the handover list
+      5.2 Export for paper comparison
+<b>Plan 0:</b> do 1-2-3; for each flagged bed do 4 (cycle); then do 5.
+<b>Plan 3:</b> do 3.1 and 3.2 in any order.
+<b>Plan 4:</b> do 4.1-4.2; if the reading is missing, do 4.3.
+<b>Plan 5:</b> do 5.1; if a paper comparison is needed, do 5.2 (optional, approved template only).</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Find omissions without opening each bed</td><td>In: expected schedule and observations. Out: list of beds needing attention, handover notes</td><td>UT08: at least 90 % of missing-entry identification tasks correct within 10 s</td><td>The whole ward legible on one screen; missing, overdue and pending are distinct; neutral wording</td></tr>
+  </table>
+  <p><b>Attributes.</b> Knowledge: ward recording schedule. Allocation: the system compares expected and actual readings; Loan decides follow-up.
+  <b>Design implications:</b> the expected schedule used here is simulated; the ward must define it (Section 6).</p>
+
+  <!-- T09 -->
+  <h2 class="task">3.9 T09 Request and track an amendment</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Nurse (Long) requests; an authorised approver decides</td><td class="k">Frequency</td><td>Rare</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Correct a recorded mistake transparently, without deleting history and without being blamed (#17).</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">A nurse notices a wrong value in a reading that is already Shared.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>Corrections are made on paper; the hospital wants to know who changed what and when, while nurses fear being named (#17). Assignment 1 records that changes need administrator approval.</td><td>Immediately after saving, the author can still undo the reading. Later, a correction is an amendment request with the new value and a reason; the original stays visible as "amendment pending" and remains in the audit trail.</td></tr>
+  </table>
+<pre class="hta"><b>0. Correct a recorded observation</b>
+   1. Find the observation in the history
+   2. Choose the correction route
+   3. Fill in the amendment request
+      3.1 Enter the corrected value
+      3.2 Enter the reason
+   4. Submit
+   5. Track the status (pending, approved, rejected)
+<b>Plan 0:</b> do 1-2. If the reading was just saved and Undo is still shown, undo and re-enter with T02.
+        Otherwise do 3-4-5.
+<b>Plan 3:</b> do 3.1 and 3.2 in any order; both are required.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Transparent correction</td><td>In: original, new value, reason, requester. Out: request with status and audit history</td><td>US09: original, reason and author preserved; time target to be agreed</td><td>Neutral wording ("amended", "reason"); original shown with its status until a decision</td></tr>
+  </table>
+  <p><b>Attributes.</b> Allocation: the system keeps the history; the approver decides. <b>Design implications:</b> who approves and when the amendment becomes effective are governance questions (Section 6).</p>
+
+  <!-- T10 -->
+  <h2 class="task">3.10 T10 Sign in and switch user on a shared tablet</h2>
+  <table>
+    <tr><td class="k">Actor</td><td>Nurse (performs); IT (Khoi) manages accounts and devices</td><td class="k">Frequency</td><td>Start of shift; after every lock; at handover</td></tr>
+    <tr><td class="k">Goal</td><td colspan="3">Make every reading, draft and request carry the name of the person who actually did it (#19).</td></tr>
+    <tr><td class="k">Trigger</td><td colspan="3">Picking up a shared tablet, or the tablet locking after inactivity.</td></tr>
+  </table>
+  <h3>Process</h3>
+  <table>
+    <tr><th style="width:50%">As-is</th><th>To-be (PulseCare)</th></tr>
+    <tr><td>On paper, handwriting and signature identify the author. Nobody yet knows whether tablets will be shared (#19); if shared, "whoever enters must be known".</td><td>Individual sign-in; the signed-in name is always shown in the status bar; the tablet locks when idle; another user never sees or submits the previous user's drafts. IT manages accounts and password resets.</td></tr>
+  </table>
+<pre class="hta"><b>0. Work on a shared tablet under one's own identity</b>
+   1. Wake the device (lock screen)
+   2. Sign in with one's own account
+   3. Check one's own name in the status bar
+   4. Work (T01 to T09)
+   5. Leave the device
+      5.1 Lock it (short absence)
+      5.2 Sign out (end of shift or handover)
+<b>Plan 0:</b> do 1-2-3. If the name is wrong, sign out and repeat 2. Then do 4. When leaving, do 5.
+<b>Plan 5:</b> do 5.1 or 5.2.</pre>
+  <h3>Product</h3>
+  <table>
+    <tr><th>Function</th><th>Data in, data out</th><th>Interactive constraint</th><th>Information constraint</th></tr>
+    <tr><td>Attribute all work to the right person</td><td>In: credentials. Out: session with user and role</td><td>UT05: after lock and reopening, drafts stay bound to their author; sign-in time to be agreed with IT</td><td>Signed-in name always visible; after a switch, earlier drafts are not shown</td></tr>
+  </table>
+  <p><b>Attributes.</b> Environment: gloves (a long password typed with gloves would be slow). Allocation: IT manages accounts and devices; the nurse signs in, locks and signs out.
+  <b>Design implications:</b> fast sign-in method and auto-lock time are decisions for IT (Section 6).</p>
+</section>
+
+<!-- HTA charts -->
+<section class="wide">
+  <h2>3.11 HTA structure charts</h2>
+  <figure>{{HTA_T02}}<figcaption>Figure 1. HTA of T02 Record routine vital signs. A line under a box means it is not decomposed further; plans are written next to the connectors (notation of L07).</figcaption></figure>
+</section>
+<section class="wide">
+  <figure>{{HTA_T04}}<figcaption>Figure 2. HTA of T04 Save offline and confirm synchronisation.</figcaption></figure>
+</section>
+<section class="wide">
+  <figure>{{HTA_T08}}<figcaption>Figure 3. HTA of T08 Review ward completeness.</figcaption></figure>
+</section>
+
+<!-- ================================================================ 4 SCENARIOS -->
+<section class="chapter scenario">
+  <h1>4. User scenarios (S01 to S06)</h1>
+  <p>Following the reference document, a scenario captures how a user performs a task: their motivation (task or
+  goal), the question they need answered, what they already know about the system and what worries them. Like the
+  Macomb example, each scenario starts as a short story built on a persona; we then put the goal into context and walk
+  through the steps the user would take (scenario analysis). Names, ages and statements come from the dialogue log;
+  times and readings are simulated. Each scenario ends with the tasks it develops and the user flow that draws it.</p>
+
+  <h2>S01 Huong's night round</h2>
+  <p class="story">It is two o'clock in the morning in the 12-bed ICU. Huong, 28, an ICU nurse with four years of
+  experience, pushes her trolley from bed to bed. The lights are dimmed and nothing may beep while patients sleep (B2 #2).
+  Her gloves are on and her fingertips are still slippery from sanitiser gel, so touches sometimes do not register or
+  jump (#1). She wants to finish each bed quickly, ideally in under ten seconds (#5), so she can return to patient care.
+  She worries about tapping the wrong field and about not knowing whether the tablet has really kept her work. At the
+  start of the shift she picks up the ward's shared tablet.</p>
+  <table class="small"><tr><td class="k">Goal</td><td>Record each bed accurately and quickly, then get back to patient care.</td></tr><tr><td class="k">Question to answer</td><td>"Has the tablet really kept what I entered, for the right patient?"</td></tr><tr><td class="k">Concerns</td><td>Missed touches with gloves; noise at night; losing time on every bed.</td></tr></table>
+  <ol>
+    <li>She signs in and checks that her own name is shown in the status bar (T10).</li>
+    <li>On the Ward overview she taps the card of Bed 05, which shows the patient's name (T01).</li>
+    <li>She compares the banner with the wristband and taps <i>Record</i>.</li>
+    <li>Reading the monitor, she types 118 / 72, 92, 20, 95 and 37.4; the keypad moves to the next field by itself (T02).</li>
+    <li>She taps <i>Save observation</i>; the toast reads "Observation saved, Bed 05" and the reading is marked <i>Shared</i>.</li>
+    <li>She completes the paper chart as the ward procedure requires.</li>
+    <li>At Bed 07 she enters SpO₂ 88 %, below the limit. A silent flag and the confirmation dialog appear. The patient is breathless, so the value fits; she taps <i>Values are correct, Save</i> and informs the physician according to the ward procedure. The alert becomes visible to Trung (S04).</li>
+  </ol>
+  <p><span class="tag">T10</span><span class="tag">T01</span><span class="tag">T02</span><span class="tag">T06 trigger</span> Flow: <b>F01</b></p>
+
+  <h2>S02 Interrupted, then out of Wi-Fi range</h2>
+  <p class="story">Later the same night Huong is at Bed 09, in the corner room where, according to IT, the signal is
+  often weak (#20). She has typed the blood pressure and heart rate when the monitor of Bed 10 alarms and the physician
+  calls her name (#3). She leaves the tablet on the trolley. Before, she would have come back unsure of where she had
+  stopped and typed everything again "to be safe" (#4). While she is away a colleague picks up the tablet to check
+  something under her own name.</p>
+  <table class="small"><tr><td class="k">Goal</td><td>Finish an interrupted entry without retyping it, even where Wi-Fi is weak.</td></tr><tr><td class="k">Question to answer</td><td>"Where did I stop, and has my reading reached the physicians yet?"</td></tr><tr><td class="k">Concerns</td><td>Forgetting her place; re-entering everything; a colleague submitting under the wrong name.</td></tr></table>
+  <ol>
+    <li>The tablet locks after a short idle time. The colleague signs in and sees the Ward overview; Huong's draft is not shown to her (T10).</li>
+    <li>Six minutes later Huong signs in again. A banner reads "Resume draft: Bed 09, started 03:12, 2 of 6 fields" (T03).</li>
+    <li>She checks that the patient and admission are unchanged; the form opens at the first empty field with the completed ones marked.</li>
+    <li>She finishes and taps <i>Save observation</i>. The server does not answer; the tablet stores the reading securely and labels it <i>Pending sync</i> (T04). She completes the paper chart as usual.</li>
+    <li>Back in the corridor the tablet reconnects, resends the same reading and the label changes to <i>Shared</i>.</li>
+    <li>Had it stayed pending, Khoi would open the sync status screen to check the queue.</li>
+  </ol>
+  <p><span class="tag">T10</span><span class="tag">T03</span><span class="tag">T04</span><span class="tag">T01</span> Flow: <b>F02</b></p>
+
+  <h2>S03 Long, Beds 5 and 6, and an SpO₂ of 82 %</h2>
+  <p class="story">Long, 45, has twenty years of ICU experience and trusts paper: "paper never runs out of battery" (#8).
+  Recording everything twice makes him wary of digitisation. He once wrote Bed 5's readings on Bed 6's chart because the
+  beds are side by side, and since then he looks at the bed number twice (#10). On the morning round the monitor at Bed 05
+  shows SpO₂ 82 %, yet the patient is awake and chatting with him. Long does not believe the number (#12).</p>
+  <table class="small"><tr><td class="k">Goal</td><td>Record a reading he can trust, for the correct patient.</td></tr><tr><td class="k">Question to answer</td><td>"Is this number real, and can I keep the context if I measure again?"</td></tr><tr><td class="k">Concerns</td><td>Adjacent beds; duplicated paper work; being blamed for a wrong value.</td></tr></table>
+  <ol>
+    <li>He opens Bed 05 and compares the banner with the wristband; Bed 06 is right next to it (T01).</li>
+    <li>He types the readings, including SpO₂ 82, and taps <i>Save observation</i>; the confirmation dialog shows the low value (T02).</li>
+    <li>The value does not fit the patient, so he marks it as suspected: source "monitor", reason "patient alert and talking, probe loose" (T05).</li>
+    <li>He checks the probe, asks the patient to keep his hand still and measures again: 96 %.</li>
+    <li>He enters the repeat value with its time on the remeasure screen, linked to the original.</li>
+    <li>The history shows 82 % (suspected) and 96 % (repeat) side by side; both are <i>Shared</i>.</li>
+  </ol>
+  <p><span class="tag">T01</span><span class="tag">T02</span><span class="tag">T05</span> Flow: <b>F03</b></p>
+
+  <h2>S04 Trung from alert to trend</h2>
+  <p class="story">Trung, 35, is the attending physician. He wants the app to warn him early when a patient deteriorates
+  and to show clear trends, so he can see at a glance whether a patient is getting better or worse (#15). He is also
+  worried that too many false alarms will make everyone stop trusting the app. At 07:30, before rounds, he signs in on a
+  ward tablet with a view-only physician account.</p>
+  <table class="small"><tr><td class="k">Goal</td><td>See early whether a patient is deteriorating.</td></tr><tr><td class="k">Question to answer</td><td>"Which reading caused this alert, when was it measured, and was it rechecked?"</td></tr><tr><td class="k">Concerns</td><td>False alarms; outdated or missing data that looks normal.</td></tr></table>
+  <ol>
+    <li>The Ward overview shows flags on Bed 05 and Bed 07; he opens the Alerts queue (T06).</li>
+    <li>Bed 05, SpO₂ 82 %: the detail shows author Long, source monitor, labelled "suspected", with a linked repeat of 96 %. He sees immediately that it was an artefact.</li>
+    <li>Bed 07, SpO₂ 88 % at 02:40, entered by Huong, no remeasurement. He opens the trend (T07).</li>
+    <li>The SpO₂ trend shows 96, 93 and 88 % over the night and a gap between 04:00 and 06:00, drawn as a gap. He does not assume the patient was stable during the gap.</li>
+    <li>He compares the 22:00 and 02:40 points, marks the alert <i>Acknowledged</i> (seen, not resolved) and goes to the bedside.</li>
+  </ol>
+  <p><span class="tag">T10</span><span class="tag">T06</span><span class="tag">T07</span> Flow: <b>F04</b></p>
+
+  <h2>S05 Loan before handover</h2>
+  <p class="story">Loan, 50, is the head nurse. At the end of every shift she used to take all the ward's records and turn
+  them page by page to see who had recorded and who had missed something; she wants to see the whole sheet, because a
+  single number or a list does not reassure her (#16). She also knows her nurses are afraid of being named for mistakes
+  (#17). At 06:45 she signs in.</p>
+  <table class="small"><tr><td class="k">Goal</td><td>Hand over a complete ward record at the end of the shift.</td></tr><tr><td class="k">Question to answer</td><td>"Which beds are missing a reading, and which are only waiting to be shared?"</td></tr><tr><td class="k">Concerns</td><td>Turning pages one by one; nurses fearing blame.</td></tr></table>
+  <ol>
+    <li>She opens the shift completeness view: 12 beds against the expected recording times (simulated two-hourly schedule) (T08).</li>
+    <li>Bed 11 shows a missing 04:00 reading. She opens it: nothing is pending, so she adds a neutral handover note, "04:00 reading not recorded", and asks the night nurse.</li>
+    <li>Bed 03 shows "not yet shared" for 05:00: the reading is pending on Long's tablet, so she asks him to reconnect.</li>
+    <li>All other beds are complete. The hospital still requires paper, so she opens the export preview to compare with the paper chart (optional, approved template only).</li>
+    <li>She confirms the handover list.</li>
+  </ol>
+  <p><span class="tag">T10</span><span class="tag">T08</span> Flow: <b>F05</b></p>
+
+  <h2>S06 Long corrects a typo</h2>
+  <p class="story">Reviewing Bed 06 later in the day, Long sees that the 10:00 heart rate was recorded as 18; the monitor
+  showed 81 and he swapped the digits. The reading was saved an hour ago and has been Shared, so the Undo option has gone.
+  His first thought is whether he will be blamed (empathy map: "Will I be blamed?").</p>
+  <table class="small"><tr><td class="k">Goal</td><td>Correct his own mistake openly.</td></tr><tr><td class="k">Question to answer</td><td>"Can I fix this without deleting the record or being named as at fault?"</td></tr><tr><td class="k">Concerns</td><td>Accountability turning into blame.</td></tr></table>
+  <ol>
+    <li>He selects the reading in the history and opens <i>Amendment request</i> (T09).</li>
+    <li>He enters 81 and the reason "digits transposed; monitor showed 81", then submits.</li>
+    <li>The history shows the original with the label "amendment pending".</li>
+    <li>The authorised approver accepts the request; 81 becomes the effective value and the original remains in the audit trail. Had it been rejected, Long would see the reason and could resubmit.</li>
+  </ol>
+  <p><span class="tag">T09</span> Flow: <b>F06</b></p>
+</section>
+
+<!-- ================================================================ 5 FLOWS -->
+<section class="chapter">
+  <h1>5. User flows (F01 to F06)</h1>
+  <p>The reference document places user flows at the end of a progression: <i>user goal</i> (story level), <i>task
+  flow</i> (action level), <i>wireflow</i> (component level) and <i>user flow</i> (interaction level). A user flow shows a
+  specific persona's pathway through the design; it can embed task flows, but unlike a task flow it contains decision
+  points where the journey to the goal differs. Our flows therefore start from the persona's goal (stated above each
+  figure), embed the task sequences of Section 3, and use screens from the wireframe as nodes. Arrows carry the user's
+  action or the condition, diamonds are decision points, and every flow includes error branches. A dashed screen
+  is a screen proposed in this report and not yet present in the Assignment 0 wireframe.</p>
+  <h2>5.1 Notation and screen inventory</h2>
+  <figure>{{LEGEND}}<figcaption>Figure 4. Notation used in F01 to F06.</figcaption></figure>
+  <table>
+    <tr><th style="width:30%">Screen</th><th style="width:30%">In A0 wireframe?</th><th>Used in</th></tr>
+    <tr><td>Sign in / Lock screen</td><td>Proposed (A0 has Sign out and the cleaning lock)</td><td>F01, F02, F04, F05</td></tr>
+    <tr><td>Ward overview (12 bed cards)</td><td>Yes</td><td>All flows</td></tr>
+    <tr><td>Bed detail with observation history</td><td>Yes</td><td>F01, F02, F03, F05, F06</td></tr>
+    <tr><td>Record vital signs (form and keypad)</td><td>Yes</td><td>F01, F02, F03</td></tr>
+    <tr><td>Abnormal confirm dialog</td><td>Yes</td><td>F01, F03</td></tr>
+    <tr><td>Saved toast with Undo</td><td>Yes</td><td>F01, F06</td></tr>
+    <tr><td>Resume draft banner</td><td>Proposed</td><td>F02</td></tr>
+    <tr><td>Sync status (IT)</td><td>Proposed (A0 always shows "Synced")</td><td>F02</td></tr>
+    <tr><td>Mark source and suspicion; Remeasure</td><td>Proposed</td><td>F03</td></tr>
+    <tr><td>Alerts queue with Acknowledge</td><td>Yes</td><td>F04</td></tr>
+    <tr><td>Observation detail; trend chart; original and repeat view</td><td>Proposed (A0 has a history table)</td><td>F04</td></tr>
+    <tr><td>Shift completeness view; handover note; paper export preview</td><td>Proposed</td><td>F05</td></tr>
+    <tr><td>Amendment request; request status</td><td>Proposed</td><td>F06</td></tr>
+  </table>
+  <p class="small muted">The cleaning lock of A0 (touches ignored while the screen is wiped) supports infection control in
+  every flow; the Alert limits screen of A0 is not part of the ten tasks because thresholds are still a clinical decision.</p>
+</section>
+
+<section class="wide"><h2>5.2 F01 Routine entry on a night round (Huong, S01)</h2>
+  <table class="small" style="margin:0 0 4pt"><tr><td class="k" style="width:9%">Persona</td><td style="width:20%">Huong (nurse)</td><td class="k" style="width:7%">Goal</td><td>Record a routine set for the correct patient and know it is shared.</td><td class="k" style="width:10%">Entry point</td><td style="width:17%">Lock screen of the shared tablet</td><td class="k" style="width:7%">Tasks</td><td style="width:10%">T10, T01, T02</td></tr></table>
+  <figure>{{F01}}<figcaption>Figure 5. F01 covers T10, T01 and T02, with branches to F02 (no server confirmation) and F03 (suspicious reading).</figcaption></figure></section>
+<section class="wide"><h2>5.3 F02 Interrupted entry, then Wi-Fi loss (Huong, S02)</h2>
+  <table class="small" style="margin:0 0 4pt"><tr><td class="k" style="width:9%">Persona</td><td style="width:20%">Huong (nurse); Khoi (IT) as support</td><td class="k" style="width:7%">Goal</td><td>Finish an interrupted entry and get it shared despite weak Wi-Fi.</td><td class="k" style="width:10%">Entry point</td><td style="width:17%">Record form left as a Draft</td><td class="k" style="width:7%">Tasks</td><td style="width:10%">T10, T03, T04</td></tr></table>
+  <figure>{{F02}}<figcaption>Figure 6. F02 covers T10, T03 and T04. The record state (Draft, Pending sync, Shared) is shown under the screens where it changes.</figcaption></figure></section>
+<section class="wide"><h2>5.4 F03 Suspicious reading and linked remeasurement (Long, S03)</h2>
+  <table class="small" style="margin:0 0 4pt"><tr><td class="k" style="width:9%">Persona</td><td style="width:20%">Long (nurse)</td><td class="k" style="width:7%">Goal</td><td>Record a trustworthy SpO₂ without losing the suspicious original.</td><td class="k" style="width:10%">Entry point</td><td style="width:17%">Bed detail of Bed 05</td><td class="k" style="width:7%">Tasks</td><td style="width:10%">T01, T02, T05</td></tr></table>
+  <figure>{{F03}}<figcaption>Figure 7. F03 covers T01, T02 and T05; the decision diamond after the confirmation dialog is the GOMS selection rule of 3.5.1.</figcaption></figure></section>
+<section class="wide"><h2>5.5 F04 From alert to trend (Trung, S04)</h2>
+  <table class="small" style="margin:0 0 4pt"><tr><td class="k" style="width:9%">Persona</td><td style="width:20%">Trung (physician)</td><td class="k" style="width:7%">Goal</td><td>Understand an alert and the patient's trend before rounds.</td><td class="k" style="width:10%">Entry point</td><td style="width:17%">Sign in on a ward tablet</td><td class="k" style="width:7%">Tasks</td><td style="width:10%">T10, T06, T07</td></tr></table>
+  <figure>{{F04}}<figcaption>Figure 8. F04 covers T10, T06 and T07.</figcaption></figure></section>
+<section class="wide"><h2>5.6 F05 Ward completeness before handover (Loan, S05)</h2>
+  <table class="small" style="margin:0 0 4pt"><tr><td class="k" style="width:9%">Persona</td><td style="width:20%">Loan (head nurse)</td><td class="k" style="width:7%">Goal</td><td>Hand over a complete ward record.</td><td class="k" style="width:10%">Entry point</td><td style="width:17%">Sign in at the end of the shift</td><td class="k" style="width:7%">Tasks</td><td style="width:10%">T10, T08</td></tr></table>
+  <figure>{{F05}}<figcaption>Figure 9. F05 covers T10 and T08; the paper export is an optional branch.</figcaption></figure></section>
+<section class="wide"><h2>5.7 F06 Amendment request (Long, S06)</h2>
+  <table class="small" style="margin:0 0 4pt"><tr><td class="k" style="width:9%">Persona</td><td style="width:20%">Long (nurse)</td><td class="k" style="width:7%">Goal</td><td>Correct a shared reading transparently.</td><td class="k" style="width:10%">Entry point</td><td style="width:17%">Observation history of Bed 06</td><td class="k" style="width:7%">Tasks</td><td style="width:10%">T09</td></tr></table>
+  <figure>{{F06}}<figcaption>Figure 10. F06 covers T09.</figcaption></figure></section>
+
+<section class="chapter">
+  <h2 style="margin-top:0">5.8 Dialogue analysis of the flows</h2>
+  <p>We walked each scenario through its flow (task scenario walkthrough) and checked the properties of dialogue from
+  lecture L08.</p>
+  <table>
+    <tr><th style="width:16%">Property</th><th style="width:44%">Check and finding</th><th>Resolution in the flows</th></tr>
+    <tr><td>Completeness</td><td>Are all situations covered? Wi-Fi lost <i>after</i> Save; bed reassigned while a draft exists; another user signs in; repeat value still abnormal; request rejected.</td><td>Branches added in F01 (server not confirmed), F02 (who signs in, admission changed, not stored locally), F03 (repeat abnormal), F06 (rejected).</td></tr>
+    <tr><td>Determinism</td><td>Does one action always lead to one result? Saving offline must always give Pending sync, never sometimes "saved".</td><td>One decision chain after Save in F01 and F02: server confirmed, then stored on device, then error.</td></tr>
+    <tr><td>Consistency</td><td>Same action, same effect, same words on every screen, in day and night mode.</td><td>The three state names are used everywhere; <i>Save observation</i> keeps its position.</td></tr>
+    <tr><td>Reachability</td><td>Can the user get to what they need? From an alert to the reading and its remeasurement; from the ward to a missing bed in one tap.</td><td>F04 links alert, detail and trend; F05 opens flagged beds directly from the completeness view.</td></tr>
+    <tr><td>Reversibility</td><td>Can the user get back? Undo right after saving; later only through an amendment that keeps the original.</td><td>F06 separates Undo (own reading, just saved) from an amendment request.</td></tr>
+    <tr><td><b>Dangerous states</b></td><td>(1) Saving to the wrong patient. (2) A draft continued and submitted by the next user. (3) <b>In A0, <i>Clear</i> sits 12 px from <i>Save observation</i> and erases all six fields without confirmation or undo</b>: with gloves a slipped touch loses the entry, exactly the "layout matters" case of L08. (4) Reading Pending sync as "already sent to the physician".</td><td>(1) Identity check in F01 and F03. (2) Drafts bound to their author in F02. (3) Move <i>Clear</i> to the top of the form and offer Undo instead of a confirmation (a confirmation would add M + P + B to every use). (4) Distinct state labels; other devices show "no shared reading yet".</td></tr>
+    <tr><td>Visibility</td><td>Are state and signed-in user always visible, in dim light, without sound or colour alone?</td><td>Status bar with name; state labels with text and icon; silent visual flags.</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ 6 OPEN QUESTIONS -->
+<section class="chapter">
+  <h1>6. Open questions for stakeholders</h1>
+  <p>The analysis shows where the design depends on decisions that only the client can make. We propose to bring these to
+  the next stakeholder meeting rather than fill them with assumptions.</p>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:28%">Question</th><th style="width:14%">Who decides</th><th>Why it matters</th></tr>
+    <tr><td>1</td><td>Keep "under 10 seconds per bed" with the UT01 boundary, or agree another boundary or target?</td><td>Nurses, head nurse</td><td>KLM predicts about 19 s even for the optimised design (3.2.1). Accuracy has priority over speed (R01).</td></tr>
+    <tr><td>2</td><td>Alert thresholds, severity levels, repeated alerts, who may acknowledge and what "Acknowledged" means.</td><td>Physicians, clinical governance</td><td>T06 and F04 use simulated limits; false alarms erode trust (#15).</td></tr>
+    <tr><td>3</td><td>How are an original and a repeat measurement recorded, in the app and on paper?</td><td>Clinical team</td><td>T05 and F03 keep both; the paper rule is unknown.</td></tr>
+    <tr><td>4</td><td>Expected recording schedule per bed.</td><td>Head nurse</td><td>T08 needs it to compute missing and overdue readings.</td></tr>
+    <tr><td>5</td><td>Who approves amendments, and does the amended value take effect before or after approval?</td><td>Hospital management</td><td>T09 and F06 use an "authorised approver" role.</td></tr>
+    <tr><td>6</td><td>Shared or personal tablets; sign-in method usable with gloves; auto-lock time.</td><td>IT, head nurse</td><td>T10 assumes shared tablets (#19 leaves it open).</td></tr>
+    <tr><td>7</td><td>Offline storage: encryption, retention time, behaviour if a device is lost.</td><td>IT</td><td>T03 and T04 depend on it (#20).</td></tr>
+    <tr><td>8</td><td>Order of paper and app entry; can an approved export replace copying by hand?</td><td>Hospital management</td><td>Paper remains mandatory (#7); duplicated work is the main objection of experienced nurses (#8).</td></tr>
+    <tr><td>9</td><td>Who may view which data ("everyone can view")?</td><td>Hospital management, IT</td><td>Affects T06 to T08 and the role-based sign-in of T10.</td></tr>
+  </table>
+
+  <h1 style="margin-top:22pt">7. Supporting documents</h1>
+  <p>Submitted together with this report, as produced in Assignment 1:</p>
+  <ul>
+    <li><b>User personas</b>: Huong, Long, Loan, Trung, Khoi.</li>
+    <li><b>User stories</b>: one story per persona with additional information.</li>
+    <li><b>Empathy map (revised)</b>: five maps. In Trung's map the note "Show the whole sheet", which is Loan's statement (#16), has been replaced by "Warn me early", Trung's own request (#15).</li>
+    <li><b>Usability requirements</b>: context of use, UT01 to UT10, targets and test plan.</li>
+  </ul>
+</section>
+
+</body>
+</html>
