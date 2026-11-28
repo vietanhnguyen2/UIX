@@ -4,7 +4,7 @@ Tài liệu làm việc của nhóm BaKheo để phát triển phần **Task Ana
 
 > **Phạm vi handoff.** File này phục vụ người viết [task2.md](task2.md) (báo cáo Task Analysis + Scenarios + Flows). Video Stakeholder Meeting #2 ([task1.md](task1.md)) do thành viên khác phụ trách, chỉ cần bàn giao cho họ scenario và flow đã chốt.
 
-> **Bản nộp đã dựng xong (25/11/2026):** [submission/](submission/). File chính: `BaKheo_A2_TaskAnalysis_Scenarios_Flows.pdf` (33 trang). Tài liệu kèm theo trong `submission/supporting/`, empathy map đã sửa Trung → "Warn me early". Bản gộp tất cả: `BaKheo_A2_full_with_supporting_docs.pdf`. Sửa nội dung ở `submission/src/report.html` (chữ) hoặc `submission/src/flows.py` (sơ đồ), rồi chạy `python3 submission/src/build.py` để xuất lại PDF.
+> [Bản nộp cuối](final_submission/) gồm [báo cáo Assignment 2](final_submission/BaKheo_Assignment2.pdf) và bốn tài liệu hỗ trợ. Nhóm có thể chỉnh sửa báo cáo từ [file LaTeX](BaKheo_Assignment2.tex).
 
 ### Cập nhật 25/11/2026 — những gì đã thêm sau khi rà toàn bộ tài liệu
 

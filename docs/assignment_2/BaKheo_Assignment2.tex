@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T5,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{microtype,enumitem,tikz,textcomp,needspace,graphicx}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=3pt}
+\newcommand{\field}[2]{\par\textbf{#1:} #2\par}
+\tikzset{
+ action/.style={rectangle,draw=black!85,fill=black!2,text width=54mm,minimum height=9mm,align=center,font=\small,inner sep=3pt},
+ start/.style={action,rounded corners=5mm,fill=black!7,text width=49mm},end/.style={start},
+ decision/.style={diamond,aspect=2.8,draw=black!85,fill=black!5,text width=25mm,align=center,font=\small,inner sep=1pt},
+ side/.style={action,text width=42mm,font=\small},
+ stop/.style={side,rounded corners=4mm,fill=black!7},
+ flow/.style={-{Stealth[length=2mm]},draw=black!85,line width=.65pt},
+ edgeLabel/.style={font=\footnotesize,fill=white,inner sep=1.5pt}
+}
+\begin{document}
+{\centering
+\textbf{Group BaKheo}\par
+{\fontencoding{T5}\selectfont
+Trần Thị Yến Khanh, Hoàng Thị Hạnh, Nguyễn Việt Anh, Cao Chí Cường,\\
+Lã Quốc Trung, Vũ Gia Nam, Trịnh Hồng An\par}
+}
+
+\section{Task Analysis}
+
+\subsection{User authentication and access control}
+\field{Actor}{All staff (Huong, Long, Trung, Loan and Khoi).}
+\field{Precondition}{An individual staff account on a shared tablet.}
+\textbf{Process}\par\textbf{0. Access the application using the correct staff account.}
+\begin{enumerate}[label=\arabic*.]
+\item Open the application and check the current session.
+\item Select the individual account.
+\item Enter credentials and sign in.
+\item Check the authentication result and open the permitted home view.
+\item Lock or sign out when leaving the tablet.
+\end{enumerate}
+\field{Plan 0}{Perform 1--4 in order. If another account is active, secure or end its session before step 2. If sign-in fails, retry step 3 or contact IT; do not display clinical records. Perform 5 when leaving or handing over the tablet.}
+\field{Product}{An authenticated session with role-appropriate access and individual attribution. Other users' drafts remain private.}
+\medskip
+\subsection{Patient selection and identity verification}
+\field{Actor}{Huong and Long; clinical staff reviewing a patient.}
+\field{Precondition}{Signed in; bed and admission information available.}
+\textbf{Process}\par\textbf{0. Select the correct patient and current admission.}
+\begin{enumerate}[label=\arabic*.]
+\item Open the overview of all 12 beds.
+\item Select the intended bed.
+\item Check patient identity and admission.
+\begin{enumerate}[label=3.\arabic*.,leftmargin=10mm]
+\item Compare the displayed name and ID with the approved identity source.
+\item Check the current admission and bed assignment.
+\end{enumerate}
+\item Confirm the selection.
+\item Open the patient's entry or history view.
+\end{enumerate}
+\field{Plan 0}{Perform 1--5 in order; at 3, perform 3.1 and 3.2. If the patient does not match, return to 2. If identity or admission cannot be verified, stop and follow the ward procedure. Recheck after a context change.}
+\field{Product}{A verified patient and admission, with identifiers visible on the next screen.}
+\clearpage
+\subsection{Vital signs entry and finalization}
+\field{Actor}{Huong and Long.}
+\field{Precondition}{Verified patient; current measurements from monitor or manual measurement.}
+\textbf{Process}\par\textbf{0. Record current vital signs accurately.}
+\begin{enumerate}[label=\arabic*.]
+\item Open the vital signs form.
+\item Check actual measurement time and select the source.
+\item Enter the current readings with their units.
+\begin{enumerate}[label=3.\arabic*.,leftmargin=10mm]
+\item Enter systolic and diastolic blood pressure (mmHg).
+\item Enter heart rate (beats/min) and respiratory rate (breaths/min).
+\item Enter SpO\textsubscript{2} (\%) and temperature (\textdegree{}C).
+\end{enumerate}
+\item Review patient identity, values and validation messages.
+\item Submit the observation and check the save status.
+\item Complete the required paper chart.
+\end{enumerate}
+\field{Plan 0}{Perform 1--5 in order; complete 3.1--3.3 in any order. Correct invalid fields and review again. For an abnormal reading, use Task 6; if interrupted, Task 4; if offline, Task 5. Complete 6 in the ward-approved order. The requested routine-entry target is under 10 seconds (excluding measurement and paper work), subject to testing.}
+\field{Product}{An observation with patient ID, admission, author, values, units, source and measurement/entry times. Status is Shared only after server confirmation; otherwise Pending sync if securely queued.}
+\medskip
+\subsection{Interrupted entry and draft recovery}
+\field{Actor}{Huong and Long.}
+\field{Precondition}{An unfinished form with approved draft retention.}
+\textbf{Process}\par\textbf{0. Resume an interrupted observation without losing entered values.}
+\begin{enumerate}[label=\arabic*.]
+\item Pause entry to attend to patient care.
+\item Retain entered fields as Draft and secure the tablet.
+\item Return and open the original account's draft.
+\item Recheck patient, admission and measurement time.
+\item Review restored fields and fill in missing values.
+\item Finalize the observation using Task 3.
+\end{enumerate}
+\field{Plan 0}{Perform 1--2 when interrupted and 3--6 on return. Reauthenticate at 3 if needed. If the draft or admission does not match, stop and reconcile; never resume another user's draft. If the draft is missing, seek support rather than guessing values.}
+\field{Product}{A recovered patient- and author-bound draft, with completed fields visible. An unfinished draft is not a finalized observation.}
+\clearpage
+\subsection{Offline recording and synchronization}
+\field{Actor}{Huong and Long; Khoi for technical support.}
+\field{Precondition}{Verified patient, authorized session and approved secure local storage.}
+\textbf{Process}\par\textbf{0. Preserve a record when Wi-Fi is unavailable.}
+\begin{enumerate}[label=\arabic*.]
+\item Check the connection and continue mandatory paper recording.
+\item Submit the reviewed observation to the secure local queue.
+\item Check for the Pending sync status.
+\item Wait for reconnection or contact IT.
+\item Recheck admission and synchronize the queued record.
+\item Check the server confirmation.
+\end{enumerate}
+\field{Plan 0}{Perform 1--3 when disconnected; if secure saving fails, use paper and report the issue. When connected, perform 4--6. If admission cannot be verified, hold the record for review. If synchronization fails, retain it and retry with the same observation ID; independent staff observations remain separate.}
+\field{Product}{A Pending sync observation, becoming Shared only after confirmation. Pending data are not yet available to remote clinical users.}
+\medskip
+\subsection{Abnormal reading alert and remeasurement}
+\field{Actor}{Long, Huong and Trung.}
+\field{Precondition}{An observation and clinically approved alert rules.}
+\textbf{Process}\par\textbf{0. Recognize and document an abnormal or uncertain reading.}
+\begin{enumerate}[label=\arabic*.]
+\item Notice the visual warning and open its observation.
+\item Check the patient, measured time and source.
+\item Assess the situation and follow the clinical procedure.
+\item Document a remeasurement if indicated.
+\begin{enumerate}[label=4.\arabic*.,leftmargin=10mm]
+\item Preserve the original reading and source.
+\item Enter the repeat value, source and actual measurement time.
+\item Link the repeat to the original and note uncertainty if relevant.
+\end{enumerate}
+\item Review the warning and observation status.
+\end{enumerate}
+\field{Plan 0}{Perform 1--3; urgent clinical action takes priority over entry. Do 4.1--4.3 if a recheck is indicated; otherwise retain the original. Then do 5. Do not treat an abnormal value as an invalid format. If offline, do not assume a remote warning was delivered.}
+\field{Product}{A visible warning linked to the original reading and any repeat, with sources and times preserved. Clinical thresholds and escalation rules require hospital approval.}
+\clearpage
+\subsection{Record correction and amendment}
+\field{Actor}{Huong and Long; authorized reviewer.}
+\field{Precondition}{A finalized observation and authorization to request a change.}
+\textbf{Process}\par\textbf{0. Correct a recording error while retaining its history.}
+\begin{enumerate}[label=\arabic*.]
+\item Find the original observation in patient history.
+\item Verify the patient and measurement time.
+\item Open a correction or void request.
+\item Enter the proposed change and reason.
+\item Submit the request.
+\item Review the request (authorized reviewer).
+\begin{enumerate}[label=6.\arabic*.,leftmargin=10mm]
+\item Compare the original and proposed change.
+\item Approve or reject the request.
+\end{enumerate}
+\item Check the result and reconcile paper as required.
+\end{enumerate}
+\field{Plan 0}{Perform 1--5 in order. If the record is wrong, return to 1; if the request is incomplete, return to 4. The reviewer performs 6.1--6.2; then the nurse checks the result at 7. The original remains retrievable even if approved.}
+\field{Product}{An amendment/void request with reason, author and status, and a preserved original. Reviewer identity and approval timing still require confirmation.}
+\medskip
+\subsection{Patient history and trend review}
+\field{Actor}{Trung; authorized clinical staff.}
+\field{Precondition}{A verified patient with access to shared records.}
+\textbf{Process}\par\textbf{0. Review patient progress and compare recent measurements.}
+\begin{enumerate}[label=\arabic*.]
+\item Open the patient history.
+\item Select a time range.
+\item Inspect the chronological readings and their freshness.
+\item Open a graph for the chosen vital sign.
+\item Compare recent measurements.
+\begin{enumerate}[label=5.\arabic*.,leftmargin=10mm]
+\item Read exact values, units and actual measurement times.
+\item Check sources, abnormal flags and linked repeats.
+\item Identify missing or outdated readings and amendments.
+\end{enumerate}
+\item Return to the overview or select another interval.
+\end{enumerate}
+\field{Plan 0}{Perform 1--5, including 5.1--5.3. Repeat 2--5 for another interval or vital sign. If records are missing or stale, check approved clinical sources; do not infer stability from missing data. Perform 6 to finish.}
+\field{Product}{A time-labelled patient history and trend comparison, showing exact values, gaps and measurement context without changing records.}
+\clearpage
+\subsection{Whole-ward completeness review}
+\field{Actor}{Loan.}
+\field{Precondition}{Authorized ward view and expected recording schedule.}
+\textbf{Process}\par\textbf{0. Identify outstanding observations before shift handover.}
+\begin{enumerate}[label=\arabic*.]
+\item Open the ward overview.
+\item Select the shift.
+\item Inspect recording status for all 12 beds.
+\item Open exceptions if necessary.
+\begin{enumerate}[label=4.\arabic*.,leftmargin=10mm]
+\item Distinguish missing, incomplete and known pending observations.
+\item Check patient, author and measurement time as permitted.
+\end{enumerate}
+\item Coordinate follow-up with responsible staff.
+\item Review remaining items for handover.
+\end{enumerate}
+\field{Plan 0}{Perform 1--3; for each exception do 4.1--4.2 and 5, then 6. Repeat the review after updates when needed. If the schedule or remote sync state is unknown, mark it as unknown rather than confirmed missing or pending.}
+\field{Product}{A ward-wide view of recording completeness and outstanding items for handover.}
+\medskip
+\subsection{Paper-compatible record export}
+\field{Actor}{Long and Loan.}
+\field{Precondition}{Authorized shared records; approved export policy and paper layout.}
+\textbf{Process}\par\textbf{0. Produce a faithful output for the existing paper workflow.}
+\begin{enumerate}[label=\arabic*.]
+\item Open the patient or ward records.
+\item Select patients and the time period.
+\item Choose the approved paper-compatible layout.
+\item Preview and verify the output.
+\begin{enumerate}[label=4.\arabic*.,leftmargin=10mm]
+\item Compare patient identifiers, values, units and measured times.
+\item Check amendments and missing or not-yet-shared observations.
+\end{enumerate}
+\item Generate the authorized record.
+\item Check the result and handle it according to paper and privacy procedures.
+\end{enumerate}
+\field{Plan 0}{Perform 1--6 in order; at 4, perform 4.1--4.2. If the preview is wrong, return to 2 or 3. If needed data are pending, resolve synchronization or follow the approved partial-output policy. If layout or export is not approved, use the existing paper procedure. On failure, retry or use paper.}
+\field{Product}{A faithful paper-compatible record for the authorized scope, or an explicit failure. Export does not remove mandatory paper documentation.}
+\clearpage\section{User Scenarios and User Flows}
+\subsection{Routine vital signs recording}
+\textbf{User scenario}\par During a dim night shift, Huong has to record the vital signs for Bed 05 while wearing gloves. She signs in, selects the bed and checks the patient identity before entering the current measurements. She checks the values and submits them using the quiet, low-glare interface. She needs clear feedback that the record is Shared; if the connection fails, she follows the offline workflow. She still completes the paper chart. Her goal is to finish routine entry in under ten seconds without compromising accuracy.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: shared tablet};
+\node[action] (n1) at (0.000,-1.570) {Login screen\\Enter credentials};
+\node[decision] (n2) at (0.000,-3.140) {Access\\granted?};
+\node[action] (n3) at (0.000,-4.710) {Ward Dashboard\\Select bed and verify identity};
+\node[decision] (n4) at (0.000,-6.280) {Patient\\matches?};
+\node[action] (n5) at (0.000,-7.850) {Vital Signs Form\\Enter time, source and values};
+\node[decision] (n6) at (0.000,-9.420) {Input\\valid?};
+\node[action] (n7) at (0.000,-10.990) {Review and submit};
+\node[decision] (n8) at (0.000,-12.560) {Shared\\confirmed?};
+\node[action] (n9) at (0.000,-14.130) {Complete the paper chart};
+\node[end] (n10) at (0.000,-15.700) {End: record shared};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- node[edgeLabel,left]{Yes} (n3.north);
+\draw[flow] (n3.south) -- (n4.north);
+\draw[flow] (n4.south) -- node[edgeLabel,left]{Yes} (n5.north);
+\draw[flow] (n5.south) -- (n6.north);
+\draw[flow] (n6.south) -- node[edgeLabel,left]{Yes} (n7.north);
+\draw[flow] (n7.south) -- (n8.north);
+\draw[flow] (n8.south) -- node[edgeLabel,left]{Yes} (n9.north);
+\draw[flow] (n9.south) -- (n10.north);
+\node[side] (b2) at (6.150,-3.140) {Retry sign-in};
+\draw[flow] (n2.east) -- node[edgeLabel,above]{No} (b2.west);
+\draw[flow] (b2.north) -- (6.150,-2.550) -| (3.6,-1.570) -- (n1.east);
+\node[side] (b4) at (6.150,-6.280) {Reselect the correct bed};
+\draw[flow] (n4.east) -- node[edgeLabel,above]{No} (b4.west);
+\draw[flow] (b4.north) -- (6.150,-5.690) -| (3.6,-4.710) -- (n3.east);
+\node[side] (b6) at (6.150,-9.420) {Correct invalid fields};
+\draw[flow] (n6.east) -- node[edgeLabel,above]{No} (b6.west);
+\draw[flow] (b6.north) -- (6.150,-8.830) -| (3.6,-7.850) -- (n5.east);
+\node[stop] (b8) at (6.150,-12.560) {Save not confirmed\\Continue paper; recover save\\(2.3 if offline)};
+\draw[flow] (n8.east) -- node[edgeLabel,above]{No} (b8.west);
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 1: Routine vital signs recording.\par}
+{\small For an abnormal reading, see Section 2.4; for an interruption, see Section 2.2.}
+\clearpage
+\subsection{Resuming an interrupted entry}
+\textbf{User scenario}\par Huong is entering readings when another patient needs her attention. She leaves the form and returns later. Instead of starting over, she opens her own saved draft, verifies the patient and measurement time, and checks which fields are already complete. If the context has changed, she stops and reconciles the draft. Otherwise she completes and submits the remaining values.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: unfinished form};
+\node[action] (n1) at (0.000,-1.800) {Leave entry as Draft\\Secure tablet};
+\node[action] (n2) at (0.000,-3.600) {Login screen\\Return to own account};
+\node[decision] (n3) at (0.000,-5.400) {Own draft\\available?};
+\node[action] (n4) at (0.000,-7.200) {Drafts\\Check patient, admission and measurement time};
+\node[decision] (n5) at (0.000,-9.000) {Draft context\\matches?};
+\node[action] (n6) at (0.000,-10.800) {Review restored fields; finish entry};
+\node[end] (n7) at (0.000,-12.600) {Continue to review and submit (2.1)};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- (n3.north);
+\draw[flow] (n3.south) -- node[edgeLabel,left]{Yes} (n4.north);
+\draw[flow] (n4.south) -- (n5.north);
+\draw[flow] (n5.south) -- node[edgeLabel,left]{Yes} (n6.north);
+\draw[flow] (n6.south) -- (n7.north);
+\node[stop] (b3) at (6.150,-5.400) {Draft unavailable\\Stop and seek support};
+\draw[flow] (n3.east) -- node[edgeLabel,above]{No} (b3.west);
+\node[stop] (b5) at (6.150,-9.000) {Context mismatch\\Stop and reconcile};
+\draw[flow] (n5.east) -- node[edgeLabel,above]{No} (b5.west);
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 2: Resuming an interrupted entry.\par}
+\clearpage
+\subsection{Recording during Wi-Fi loss}
+\textbf{User scenario}\par Huong loses Wi-Fi while recording an observation. She continues the paper chart and saves the digital observation to the approved local queue. The Pending sync label tells her that Trung cannot yet view it remotely. Khoi checks the connection using technical diagnostics. When Wi-Fi returns, the app checks the admission and retries the same record until it is confirmed Shared, without duplicating other nurses' observations.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: Wi-Fi lost during entry};
+\node[action] (n1) at (0.000,-1.900) {Vital Signs Form\\Review and submit locally};
+\node[decision] (n2) at (0.000,-3.800) {Local save\\successful?};
+\node[action] (n3) at (0.000,-5.700) {Record Details\\Check Pending sync;\\continue paper};
+\node[decision] (n4) at (0.000,-7.600) {Wi-Fi\\restored?};
+\node[decision] (n5) at (0.000,-9.500) {Admission\\still valid?};
+\node[action] (n6) at (0.000,-11.400) {Sync queued record\\using original observation ID};
+\node[decision] (n7) at (0.000,-13.300) {Server\\confirms?};
+\node[end] (n8) at (0.000,-15.200) {End: record Shared};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- node[edgeLabel,left]{Yes} (n3.north);
+\draw[flow] (n3.south) -- (n4.north);
+\draw[flow] (n4.south) -- node[edgeLabel,left]{Yes} (n5.north);
+\draw[flow] (n5.south) -- node[edgeLabel,left]{Yes} (n6.north);
+\draw[flow] (n6.south) -- (n7.north);
+\draw[flow] (n7.south) -- node[edgeLabel,left]{Yes} (n8.north);
+\node[stop] (b2) at (6.150,-3.800) {Use paper chart\\Report save failure};
+\draw[flow] (n2.east) -- node[edgeLabel,above]{No} (b2.west);
+\node[side] (b4) at (6.150,-7.600) {Remain Pending sync\\Ask IT to check connection};
+\draw[flow] (n4.east) -- node[edgeLabel,above]{No} (b4.west);
+\node[stop] (b5) at (6.150,-9.500) {Hold record for\\authorized review};
+\draw[flow] (n5.east) -- node[edgeLabel,above]{No} (b5.west);
+\node[side] (b7) at (6.150,-13.300) {Retain queued record\\Retry same ID};
+\draw[flow] (n7.east) -- node[edgeLabel,above]{No} (b7.west);
+\draw[flow] (b7.north) -- (6.150,-12.710) -| (3.6,-11.400) -- (n6.east);
+\draw[flow] (b4.north) -- (6.150,-7.010) -| (3.6,-5.700) -- (n3.east);
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 3: Recording during Wi-Fi loss.\par}
+\clearpage
+\subsection{Checking an abnormal reading}
+\textbf{User scenario}\par Long notices a monitor reading that does not match his observation of the patient. The app displays a silent warning. He assesses the patient and follows clinical procedure, without assuming that the reading is harmless or waiting for the app. If a repeat is indicated, he records it with its source and time and keeps it linked to the original. Trung can review both readings after synchronization.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: silent abnormal flag};
+\node[action] (n1) at (0.000,-1.800) {Observation Details\\Check patient, time and source};
+\node[action] (n2) at (0.000,-3.600) {Assess patient and follow\\clinical procedure};
+\node[decision] (n3) at (0.000,-5.400) {Remeasure?};
+\node[action] (n4) at (0.000,-7.200) {Remeasure and enter repeat\\Link to original, note uncertainty};
+\node[action] (n5) at (0.000,-9.000) {Observation Details\\Review available readings and flags};
+\node[decision] (n6) at (0.000,-10.800) {Shared\\confirmed?};
+\node[end] (n7) at (0.000,-12.600) {End: readings visible to Trung};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- (n3.north);
+\draw[flow] (n3.south) -- node[edgeLabel,left]{Yes} (n4.north);
+\draw[flow] (n4.south) -- (n5.north);
+\draw[flow] (n5.south) -- (n6.north);
+\draw[flow] (n6.south) -- node[edgeLabel,left]{Yes} (n7.north);
+\node[side] (b3) at (6.150,-5.400) {Keep original reading and flag};
+\draw[flow] (n3.east) -- node[edgeLabel,above]{No} (b3.west);
+\draw[flow] (b3.south) -- (6.150,-5.990) -| (3.6,-9.000) -- (n5.east);
+\node[stop] (b6) at (6.150,-10.800) {Not shared yet\\Follow clinical procedure and sync recovery (2.3)};
+\draw[flow] (n6.east) -- node[edgeLabel,above]{No} (b6.west);
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 4: Checking an abnormal reading.\par}
+\clearpage
+\subsection{Correcting a recording error}
+\textbf{User scenario}\par Long discovers a transcription error in a finalized observation. He finds the original record and submits a correction with a reason. An authorized reviewer checks the request and approves or rejects it. Long checks the result and reconciles the paper chart as required. The original remains available for audit, rather than being silently overwritten.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: transcription error found};
+\node[action] (n1) at (0.000,-1.800) {Patient History\\Select record; check patient and time};
+\node[action] (n2) at (0.000,-3.600) {Correction Request\\Enter change and reason};
+\node[decision] (n3) at (0.000,-5.400) {Request\\complete?};
+\node[action] (n4) at (0.000,-7.200) {Submit and await authorized review};
+\node[decision] (n5) at (0.000,-9.000) {Reviewer\\approves?};
+\node[action] (n6) at (0.000,-10.800) {View amendment and retained original};
+\node[action] (n7) at (0.000,-12.600) {Reconcile paper chart if required};
+\node[end] (n8) at (0.000,-14.400) {End: correction result reviewed};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- (n3.north);
+\draw[flow] (n3.south) -- node[edgeLabel,left]{Yes} (n4.north);
+\draw[flow] (n4.south) -- (n5.north);
+\draw[flow] (n5.south) -- node[edgeLabel,left]{Yes} (n6.north);
+\draw[flow] (n6.south) -- (n7.north);
+\draw[flow] (n7.south) -- (n8.north);
+\node[side] (b3) at (6.150,-5.400) {Complete missing information};
+\draw[flow] (n3.east) -- node[edgeLabel,above]{No} (b3.west);
+\draw[flow] (b3.north) -- (6.150,-4.810) -| (3.6,-3.600) -- (n2.east);
+\node[stop] (b5) at (6.150,-9.000) {View rejection\\Original retained};
+\draw[flow] (n5.east) -- node[edgeLabel,above]{No} (b5.west);
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 5: Correcting a recording error.\par}
+\clearpage
+\subsection{Reviewing patient progress}
+\textbf{User scenario}\par Before reviewing a patient, Trung opens the history and selects a recent time range. He compares exact measurements and trends, checks timestamps, and opens a flagged reading to examine its source and any repeat. If the history is empty or outdated, he consults approved clinical sources instead of assuming the patient is stable. He can change the selected vital sign or period.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: verified patient};
+\node[action] (n1) at (0.000,-1.900) {Patient History\\Select vital sign and time range};
+\node[decision] (n2) at (0.000,-3.800) {Shared data\\available?};
+\node[action] (n3) at (0.000,-5.700) {Trend View\\Compare exact values and times};
+\node[action] (n4) at (0.000,-7.600) {Inspect source, flags and linked repeats};
+\node[decision] (n5) at (0.000,-9.500) {Data current\\and sufficient?};
+\node[decision] (n6) at (0.000,-11.400) {Review another\\range or sign?};
+\node[end] (n7) at (0.000,-13.300) {End: return to patient overview};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- node[edgeLabel,left]{Yes} (n3.north);
+\draw[flow] (n3.south) -- (n4.north);
+\draw[flow] (n4.south) -- (n5.north);
+\draw[flow] (n5.south) -- node[edgeLabel,left]{Yes} (n6.north);
+\draw[flow] (n6.south) -- node[edgeLabel,left]{No} (n7.north);
+\node[stop] (b2) at (6.150,-3.800) {No shared data\\Check approved clinical sources};
+\draw[flow] (n2.east) -- node[edgeLabel,above]{No} (b2.west);
+\node[side] (b5) at (6.150,-9.500) {Check approved clinical sources};
+\draw[flow] (n5.east) -- node[edgeLabel,above]{No} (b5.west);
+\draw[flow] (b5.south) -- (6.150,-10.090) -| (3.6,-11.400) -- (n6.east);
+\draw[flow] (n6.west) -- node[edgeLabel,above]{Yes} (-3.65,-11.400) |- (n1.west);
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 6: Reviewing patient progress.\par}
+\clearpage
+\subsection{End-of-shift ward review}
+\textbf{User scenario}\par At the end of a shift, Loan needs to check documentation for all 12 beds without opening each patient chart. She scans the ward overview, investigates missing or incomplete records and coordinates follow-up with the nurses. She and Long then prepare a paper-compatible output for the approved scope. If records are still pending or the layout is not approved, they follow the existing paper procedure rather than treating the export as complete.
+\par\textbf{User flow}\par
+\begin{center}
+\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[start] (n0) at (0.000,0.000) {Start: end-of-shift review};
+\node[action] (n1) at (0.000,-1.570) {Ward Dashboard\\Select shift; inspect all 12 beds};
+\node[decision] (n2) at (0.000,-3.140) {Gaps or\\pending items?};
+\node[action] (n3) at (0.000,-4.710) {Export screen\\Select scope and paper layout};
+\node[decision] (n4) at (0.000,-6.280) {Export\\approved?};
+\node[action] (n5) at (0.000,-7.850) {Preview\\Check identity, values and changes};
+\node[decision] (n6) at (0.000,-9.420) {Preview\\correct?};
+\node[action] (n7) at (0.000,-10.990) {Generate paper-compatible output};
+\node[decision] (n8) at (0.000,-12.560) {Export\\successful?};
+\node[action] (n9) at (0.000,-14.130) {Verify output and complete paper process};
+\node[end] (n10) at (0.000,-15.700) {End: handover};
+\draw[flow] (n0.south) -- (n1.north);
+\draw[flow] (n1.south) -- (n2.north);
+\draw[flow] (n2.south) -- node[edgeLabel,left]{No} (n3.north);
+\draw[flow] (n3.south) -- (n4.north);
+\draw[flow] (n4.south) -- node[edgeLabel,left]{Yes} (n5.north);
+\draw[flow] (n5.south) -- (n6.north);
+\draw[flow] (n6.south) -- node[edgeLabel,left]{Yes} (n7.north);
+\draw[flow] (n7.south) -- (n8.north);
+\draw[flow] (n8.south) -- node[edgeLabel,left]{Yes} (n9.north);
+\draw[flow] (n9.south) -- (n10.north);
+\node[side] (b2) at (6.150,-3.140) {Inspect exceptions; coordinate follow-up};
+\draw[flow] (n2.east) -- node[edgeLabel,above]{Yes} (b2.west);
+\node[decision] (b2d) at (6.150,-4.710) {Data ready?};
+\draw[flow] (b2.south) -- (b2d.north);
+\draw[flow] (b2d.west) -- node[edgeLabel,above]{Yes} (n3.east);
+\node[side] (b4) at (6.150,-6.280) {Use existing paper procedure};
+\draw[flow] (b2d.south) -- node[edgeLabel,left]{No} (b4.north);
+\draw[flow] (n4.east) -- node[edgeLabel,above]{No} (b4.west);
+\node[side] (b6) at (6.150,-9.420) {Resolve data or adjust scope};
+\draw[flow] (n6.east) -- node[edgeLabel,above]{No} (b6.west);
+\draw[flow] (b6.north) -- (6.150,-8.830) -| (3.6,-7.850) -- (n5.east);
+\node[side] (b8) at (6.150,-12.560) {Report export failure\\Use paper procedure};
+\draw[flow] (n8.east) -- node[edgeLabel,above]{No} (b8.west);
+\coordinate (paperMerge) at (8.80,-12.560);
+\draw[flow] (b4.east) -| (paperMerge) |- (n10.east);
+\draw[flow,-] (b8.east) -- (paperMerge);
+\fill[black!85] (paperMerge) circle[radius=1pt];
+\end{tikzpicture}
+\end{center}
+{\small\centering Figure 7: End-of-shift ward review.\par}
+\end{document}
